@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
 import '../screens/detail/detail_screen.dart';
+import 'product_image.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -26,15 +27,9 @@ class ProductCard extends StatelessWidget {
             Expanded(
               child: ClipRRect(
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-                child: Image.network(
-                  product.gambar,
+                child: ProductImage(
+                  imagePath: product.gambar,
                   width: double.infinity,
-                  fit: crop(product), // Helper if needed, but fit: BoxFit.cover is standard
-                  errorBuilder: (context, error, stackTrace) => const Center(child: Icon(Icons.broken_image)),
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return const Center(child: CircularProgressIndicator());
-                  },
                 ),
               ),
             ),

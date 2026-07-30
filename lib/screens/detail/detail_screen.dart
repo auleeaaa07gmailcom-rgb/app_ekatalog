@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../models/product.dart';
 import '../../providers/cart_provider.dart';
 import '../../widgets/floating_cart_button.dart';
+import '../../widgets/product_image.dart';
 import '../cart/cart_screen.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -22,11 +23,10 @@ class DetailScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Image.network(
-              product.gambar,
+            ProductImage(
+              imagePath: product.gambar,
               height: 300,
               width: double.infinity,
-              fit: BoxFit.cover,
             ),
             Padding(
               padding: const EdgeInsets.all(20),

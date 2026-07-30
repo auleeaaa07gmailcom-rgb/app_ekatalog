@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
+import 'product_image.dart';
 
 class CartItemWidget extends StatelessWidget {
   final String productId;
@@ -23,11 +24,10 @@ class CartItemWidget extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                cartItem.product.gambar,
+              child: ProductImage(
+                imagePath: cartItem.product.gambar,
                 width: 70,
                 height: 70,
-                fit: BoxFit.cover,
               ),
             ),
             const SizedBox(width: 15),
